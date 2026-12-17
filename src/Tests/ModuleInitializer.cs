@@ -11,6 +11,7 @@
     [ModuleInitializer]
     public static void InitOther()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
         // Date scrubbing depends on the current culture's date format
         var culture = CultureInfo.GetCultureInfo("en-US");
         CultureInfo.DefaultThreadCurrentCulture = culture;
