@@ -11,9 +11,10 @@ public static class VerifyYaml
             throw new("Already Initialized");
         }
 
+        InnerVerifier.ThrowIfVerifyHasBeenRun();
+
         Initialized = true;
 
-        InnerVerifier.ThrowIfVerifyHasBeenRun();
         VerifierSettings
             .AddExtraSettings(_ =>
             {

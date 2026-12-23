@@ -1,0 +1,18 @@
+﻿[
+  {
+    base: {
+      key: value
+    },
+    first: {
+      key: value
+    },
+    second: [
+      {
+        key: value
+      },
+      {
+        key: value
+      }
+    ]
+  }
+]

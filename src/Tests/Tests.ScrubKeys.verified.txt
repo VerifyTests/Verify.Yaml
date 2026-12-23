@@ -1,0 +1,8 @@
+﻿[
+  {
+    Guid_1: Guid_1,
+    Date_1: Date_1,
+    user Guid_1: inline,
+    plain: value
+  }
+]
