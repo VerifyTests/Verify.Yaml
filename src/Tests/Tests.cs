@@ -1,5 +1,3 @@
-namespace VerifyYamlTests;
-
 public class Tests
 {
     string yaml =
