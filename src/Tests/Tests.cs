@@ -102,6 +102,30 @@ public class Tests
                   - *base
                 """));
 
+    [Test]
+    public Task ScrubKeys() =>
+        Verify(
+                Load(
+                    """
+                    123e4567-e89b-12d3-a456-426614174000: 123e4567-e89b-12d3-a456-426614174000
+                    1/10/2023: 1/10/2023
+                    user 123e4567-e89b-12d3-a456-426614174000: inline
+                    plain: value
+                    """))
+            .ScrubInlineGuids();
+
+    [Test]
+    public Task ScrubAndIgnoreMemberWithScrubbableKey() =>
+        Verify(
+                Load(
+                    """
+                    123e4567-e89b-12d3-a456-426614174000: ignored
+                    1/10/2023: scrubbed
+                    plain: value
+                    """))
+            .IgnoreMember("123e4567-e89b-12d3-a456-426614174000")
+            .ScrubMember("1/10/2023");
+
     static YamlStream Load(string yaml)
     {
         var stream = new YamlStream();
