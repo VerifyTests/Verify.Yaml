@@ -1,0 +1,22 @@
+﻿[
+  {
+    scalars: [
+      first,
+      second,
+      third
+    ],
+    mappings: [
+      {
+        id: 1,
+        name: a
+      },
+      {
+        id: 2,
+        name: b
+      }
+    ]
+  },
+  {
+    second: document
+  }
+]

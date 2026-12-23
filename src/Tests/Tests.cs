@@ -52,4 +52,29 @@ public class Tests
     [Test]
     public Task YamlMappingNode() =>
         Verify(mappingNode);
+
+    [Test]
+    public Task Order() =>
+        Verify(
+            Load(
+                """
+                scalars:
+                  - first
+                  - second
+                  - third
+                mappings:
+                  - id: 1
+                    name: a
+                  - id: 2
+                    name: b
+                ---
+                second: document
+                """));
+
+    static YamlStream Load(string yaml)
+    {
+        var stream = new YamlStream();
+        stream.Load(new StringReader(yaml));
+        return stream;
+    }
 }
