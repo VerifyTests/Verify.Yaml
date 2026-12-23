@@ -1,0 +1,37 @@
+﻿[
+  {
+    nulls: {
+      empty: null,
+      tilde: null,
+      word: null,
+      list: [
+        null,
+        last
+      ]
+    },
+    notNulls: {
+      quotedEmpty: ,
+      quotedTilde: ~,
+      tagged: null
+    },
+    bools: {
+      lower: true,
+      upper: FALSE,
+      quoted: true
+    },
+    numbers: {
+      integer: 1,
+      negative: -12,
+      decimal: 1.10,
+      exponent: 1e3,
+      quoted: 1.10,
+      tagged: 1
+    },
+    notJsonNumbers: {
+      hex: 0x1F,
+      leadingZero: 012,
+      infinity: .inf,
+      version: 1.2.3
+    }
+  }
+]
