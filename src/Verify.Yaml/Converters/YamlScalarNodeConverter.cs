@@ -9,7 +9,7 @@
         }
         else
         {
-            writer.Serialize(node.Value);
+            writer.WriteValue(node.Value);
         }
     }
 }
