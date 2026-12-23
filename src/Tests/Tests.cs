@@ -71,6 +71,37 @@ public class Tests
                 second: document
                 """));
 
+    [Test]
+    public Task RecursiveAnchors() =>
+        Verify(
+            Load(
+                """
+                &mapping
+                self: *mapping
+                ---
+                &sequence
+                - *sequence
+                ---
+                &root
+                child:
+                  root: *root
+                  items:
+                    - *root
+                """));
+
+    [Test]
+    public Task RepeatedAliases() =>
+        Verify(
+            Load(
+                """
+                base: &base
+                  key: value
+                first: *base
+                second:
+                  - *base
+                  - *base
+                """));
+
     static YamlStream Load(string yaml)
     {
         var stream = new YamlStream();

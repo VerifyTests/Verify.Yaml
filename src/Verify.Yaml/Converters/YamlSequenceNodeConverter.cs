@@ -3,11 +3,23 @@
 {
     public override void Write(VerifyJsonWriter writer, YamlSequenceNode node)
     {
-        writer.WriteStartArray();
-        foreach (var child in node.Children)
+        if (!Ancestors.TryEnter(writer, node))
         {
-            writer.Serialize(child);
+            return;
         }
-        writer.WriteEndArray();
+
+        try
+        {
+            writer.WriteStartArray();
+            foreach (var child in node.Children)
+            {
+                writer.Serialize(child);
+            }
+            writer.WriteEndArray();
+        }
+        finally
+        {
+            Ancestors.Exit();
+        }
     }
 }

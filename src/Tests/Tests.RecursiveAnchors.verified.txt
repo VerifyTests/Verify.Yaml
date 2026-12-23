@@ -1,0 +1,16 @@
+﻿[
+  {
+    self: $parentValue
+  },
+  [
+    $parentValue
+  ],
+  {
+    child: {
+      root: $ancestorValue,
+      items: [
+        $ancestorValue
+      ]
+    }
+  }
+]

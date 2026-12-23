@@ -3,14 +3,26 @@
 {
     public override void Write(VerifyJsonWriter writer, YamlMappingNode node)
     {
-        writer.WriteStartObject();
-
-        foreach (var (key, value) in node)
+        if (!Ancestors.TryEnter(writer, node))
         {
-            var name = key.ToString();
-            writer.WriteMember(node, value, name);
+            return;
         }
 
-        writer.WriteEndObject();
+        try
+        {
+            writer.WriteStartObject();
+
+            foreach (var (key, value) in node)
+            {
+                var name = key.ToString();
+                writer.WriteMember(node, value, name);
+            }
+
+            writer.WriteEndObject();
+        }
+        finally
+        {
+            Ancestors.Exit();
+        }
     }
 }
