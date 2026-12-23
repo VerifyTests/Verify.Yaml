@@ -5,7 +5,7 @@
     <LangVersion>preview</LangVersion>
     <AssemblyVersion>1.0.0</AssemblyVersion>
     <PackageTags>Yaml, Verify</PackageTags>
-    <Description>Adds Verify (https://github.com/VerifyTests/Verify) support for converting YamlDotNey types</Description>
+    <Description>Adds Verify (https://github.com/VerifyTests/Verify) support for converting YamlDotNet types</Description>
     <NoWarn>CS1591;NU5105;NU1608;NU1109</NoWarn>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <ResolveAssemblyReferencesSilent>true</ResolveAssemblyReferencesSilent>
